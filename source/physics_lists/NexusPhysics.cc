@@ -13,6 +13,7 @@
 #include "IonizationDrift.h"
 #include "Electroluminescence.h"
 #include "OpPhotoelectricEffect.h"
+#include "WavelengthShifting.h"
 
 #include <G4GenericMessenger.hh>
 #include <G4OpticalPhoton.hh>
@@ -33,7 +34,7 @@ namespace nexus {
 
   NexusPhysics::NexusPhysics():
     G4VPhysicsConstructor("NexusPhysics"),
-    clustering_(true), drift_(true), electroluminescence_(true), photoelectric_(false)
+    clustering_(true), drift_(true), electroluminescence_(true), photoelectric_(false),wavelengthshifting_(true)
   {
     msg_ = new G4GenericMessenger(this, "/PhysicsList/Nexus/",
       "Control commands of the nexus physics list.");
@@ -50,6 +51,8 @@ namespace nexus {
     msg_->DeclareProperty("photoelectric", photoelectric_,
       "Switch on/off the photoelectric effect.");
 
+    msg_->DeclareProperty("wavelengthshifting", wavelengthshifting_,
+      "Switch on/off the wavelength shifting effect for WLS fiber.");
   }
 
 
@@ -135,6 +138,23 @@ namespace nexus {
         }
       }
     }
+
+    // Add wavelength shifting effect for WLS fiber to optical photons
+    /*if (wavelengthshifting_) {
+      WavelengthShifting* wls = new WavelengthShifting();
+
+      auto aParticleIterator = GetParticleIterator();
+      aParticleIterator->reset();
+      while ((*aParticleIterator)()) {
+        G4ParticleDefinition* particle = aParticleIterator->value();
+
+        if (wls->IsApplicable(*particle)) {
+          pmanager = particle->GetProcessManager();
+          pmanager->AddDiscreteProcess(wls);
+        }
+      }
+    }*/
+
   }
 
 } // end namespace nexus
