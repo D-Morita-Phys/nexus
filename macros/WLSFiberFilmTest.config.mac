@@ -1,0 +1,31 @@
+/run/verbose 1
+/event/verbose 1
+/tracking/verbose 2
+/control/verbose 1
+/PhysicsList/RegisterPhysics G4EmStandardPhysics_option4
+/PhysicsList/RegisterPhysics G4DecayPhysics
+/PhysicsList/RegisterPhysics G4RadioactiveDecayPhysics
+/PhysicsList/RegisterPhysics G4HadronElasticPhysicsHP
+/PhysicsList/RegisterPhysics G4HadronPhysicsQGSP_BERT_HP
+/PhysicsList/RegisterPhysics G4StoppingPhysics
+/PhysicsList/RegisterPhysics G4IonPhysics
+/PhysicsList/RegisterPhysics NexusPhysics
+/PhysicsList/RegisterPhysics G4StepLimiterPhysics
+/PhysicsList/RegisterPhysics G4OpticalPhysics
+/process/optical/processActivation Cerenkov true
+
+/process/em/verbose 0
+
+
+/Generator/SingleParticle/particle opticalphoton
+#/Generator/SingleParticle/particle gamma
+/Generator/SingleParticle/min_energy 4 eV
+/Generator/SingleParticle/max_energy 4 eV
+#/Generator/SingleParticle/momentum 0 0.1 -1
+/Generator/SingleParticle/min_costheta -1
+/Generator/SingleParticle/max_costheta -0.999
+
+/nexus/persistency/start_id   1
+/nexus/random_seed            1
+/nexus/persistency/output_file WLSFiberFilmTest
+

@@ -1,0 +1,15 @@
+/control/execute macros/physics/DefaultPhysicsList.mac
+
+/nexus/RegisterGeometry WLSFiberFilmTest
+
+/nexus/RegisterGenerator SingleParticleGenerator
+
+/nexus/RegisterPersistencyManager PersistencyManager
+
+/nexus/RegisterRunAction DefaultRunAction
+/nexus/RegisterEventAction DefaultEventAction
+/nexus/RegisterTrackingAction DefaultTrackingAction
+/nexus/RegisterTrackingAction OpticalTrackingAction
+
+
+/nexus/RegisterMacro macros/WLSFiberFilmTest.config.mac
